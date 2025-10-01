@@ -1,0 +1,43 @@
+﻿<Window x:Class="osztalypenzkezeloo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:local="clr-namespace:osztalypenzkezeloo"
+        mc:Ignorable="d"
+        Title="Osztálypénz Kezelő" Height="450" Width="400">
+	<Grid Margin="15">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<Label Content="Diák neve:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,5"/>
+		<TextBox x:Name="NevTextBox" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5"/>
+
+		<Label Content="Összeg (Ft):" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,10"/>
+		<TextBox x:Name="OsszegTextBox" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10"/>
+
+		<StackPanel Orientation="Horizontal" Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Center" Margin="0,0,0,15">
+			<Button Content="+ Hozzáadás" Click="Hozzaadas_Click" Width="100" Margin="5"/>
+			<Button Content="CE (Mezők)" Click="CETorles_Click" Width="90" Margin="5"/>
+			<Button Content="C (Lista)" Click="CTorles_Click" Width="80" Margin="5"/>
+		</StackPanel>
+
+		<ListBox x:Name="BefizetesekListBox" Grid.Row="3" Grid.ColumnSpan="2" Margin="0,0,0,10"/>
+
+		<Button Content="X Kijelölt törlése" Click="KijeloltTorlese_Click" Grid.Row="4" Grid.ColumnSpan="2" Margin="0,0,0,15"/>
+
+		<TextBlock x:Name="OsszesenTextBlock" Grid.Row="5" Grid.ColumnSpan="2" 
+                   FontWeight="Bold" FontSize="18" Text="Összesen: 0 Ft" HorizontalAlignment="Right"/>
+
+	</Grid>
+</Window>
